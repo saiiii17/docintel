@@ -1,0 +1,25 @@
+# DocIntel dependencies
+pydantic>=2.0
+numpy>=1.24
+sentence-transformers>=2.2   # embeddings (downloads a model on first run)
+chromadb>=0.5                # persistent vector DB (Week 6)
+rank-bm25>=0.2                # sparse/keyword retrieval for hybrid search (Week 6)
+openai>=1.0                  # LLM client — pointed at Groq's OpenAI-compatible endpoint (Week 7)
+python-dotenv>=1.0           # loads GROQ_API_KEY from .env (Week 7)
+pymupdf>=1.24                # PDF text extraction, page-by-page (Week 7 Day 2)
+python-docx>=1.1             # DOCX text + table extraction (Week 7 Day 2)
+fastapi>=0.110                # HTTP API (Week 7 + resume line)
+uvicorn>=0.29                 # ASGI server for the FastAPI app
+
+# Week 9 — eval. Pinned exactly, not >=: ragas>=0.3 unconditionally imports
+# langchain_community.chat_models.vertexai.ChatVertexAI, which no longer
+# exists in current langchain-community (it was split out / removed) — every
+# ragas 0.3.x/0.4.x release breaks on import against a modern langchain
+# install. This exact trio (ragas 0.2.15 + pre-1.0 langchain family) is the
+# newest combination that actually imports; verified directly, not assumed.
+ragas==0.2.15
+datasets>=2.19
+langchain-core==0.3.86
+langchain==0.3.30
+langchain-community==0.3.27
+langchain_openai==0.3.35
