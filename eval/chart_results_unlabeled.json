@@ -1,0 +1,45 @@
+{
+ "conditions": {},
+ "rows": [
+  {
+   "condition": "text_only",
+   "question": "Roughly how many monthly active users did the Halden app have in March 2025?",
+   "correct": false,
+   "answer": "I don't have that information in the documents.",
+   "expected": "About 109 thousand.",
+   "seconds": 0.47,
+   "cited_modalities": [],
+   "cited_unverified": []
+  },
+  {
+   "condition": "text_only",
+   "question": "About how many monthly active users were there in April 2025?",
+   "correct": false,
+   "answer": "I don't have that information in the documents.",
+   "expected": "About 118 thousand.",
+   "seconds": 0.47,
+   "cited_modalities": [],
+   "cited_unverified": []
+  },
+  {
+   "condition": "text_only",
+   "question": "Approximately how many app users were active in August 2025?",
+   "correct": false,
+   "answer": "I don't have that information in the documents.",
+   "expected": "About 146 thousand.",
+   "seconds": 0.35,
+   "cited_modalities": [],
+   "cited_unverified": []
+  },
+  {
+   "condition": "text_only",
+   "question": "What was the app's monthly active user count in December 2025, roughly?",
+   "correct": false,
+   "answer": "I don't have that information in the documents.",
+   "expected": "About 155 thousand.",
+   "seconds": 0.54,
+   "cited_modalities": [],
+   "cited_unverified": []
+  }
+ ]
+}

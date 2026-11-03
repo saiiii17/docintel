@@ -1,0 +1,45 @@
+name: retrieval-regression-gate
+
+# Retrieval-only gate: no LLM, no API key, no secrets. Fails the build if
+# recall@10 on eval_data.GOLDEN_SET drops more than 1 point below
+# eval/baseline_retrieval.json, or if the /query contract AgentDesk depends
+# on changes shape. Generation metrics (RAGAS) are deliberately NOT gated
+# here — see docintel/retrieval_eval.py for why the two stay separate.
+on:
+  push:            # every branch, so a feature branch is gated before it's merged
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      chunk_size:
+        description: "Override DOCINTEL_CHUNK_SIZE (e.g. 120 to prove the gate fails)"
+        required: false
+        default: ""
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      HF_HOME: ${{ github.workspace }}/.hf_cache
+      OMP_NUM_THREADS: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      DOCINTEL_CHUNK_SIZE: ${{ github.event.inputs.chunk_size }}   # empty -> config.py default (500)
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - uses: actions/cache@v4
+        with:
+          path: .hf_cache
+          key: hf-${{ hashFiles('docintel/config.py', 'docintel/rerank.py') }}
+      - name: Install (CPU-only torch first, same reason as the Dockerfile)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements-dev.txt
+      - name: Build index (text + figure crops + CLIP image embeddings)
+        run: python -m docintel.index_build
+      - name: Regression gate + API contract
+        run: pytest -v tests/

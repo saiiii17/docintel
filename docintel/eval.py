@@ -58,7 +58,7 @@ from .chroma_store import ChromaStore
 from .chunk import chunk_document
 from .embed import Embedder
 from .eval_data import EVAL_CORPUS, EVAL_QUESTIONS
-from .generate import generate_answer, LLMClient
+from .generate import generate_answer, LLMClient, DEFAULT_MODEL
 from .hybrid import HybridRetriever
 from .ingest import load_text
 from .rerank import Reranker
@@ -78,8 +78,8 @@ DEFAULT_CACHE_PATH = "eval_cache.json"
 #
 # max_workers is lowered from ragas's default of 16 for a SEPARATE reason,
 # found empirically while testing this exact config: Groq's free tier caps
-# smaller/faster models (llama-3.1-8b-instant, this project's default — see
-# LLMClient) much harder on tokens-PER-MINUTE than the larger model was
+# smaller/faster models (llama-3.1-8b-instant, this project's default at the
+# time — see LLMClient) much harder on tokens-PER-MINUTE than the larger model was
 # (6000 TPM, observed directly). 16 concurrent judge calls blow straight
 # through a 6000 TPM ceiling in the first couple of seconds, which looks
 # identical to a daily-quota exhaustion in the logs (repeated 429s) but is
@@ -140,12 +140,12 @@ def _judge_llm() -> ChatOpenAI:
     """A LangChain-wrapped chat model for RAGAS's LLM-as-judge metrics,
     pointed at the SAME provider/model docintel's own LLMClient uses — read
     from the same GROQ_* env vars LLMClient itself reads (including the same
-    llama-3.1-8b-instant default), rather than a second, easy-to-forget set
+    generate.DEFAULT_MODEL default), rather than a second, easy-to-forget set
     of eval-only config that could quietly drift onto a different, lower-quota
     model than generation actually uses.
     """
     return ChatOpenAI(
-        model=os.getenv("GROQ_MODEL", "llama-3.1-8b-instant"),
+        model=os.getenv("GROQ_MODEL", DEFAULT_MODEL),
         api_key=os.getenv("GROQ_API_KEY"),
         base_url=os.getenv("GROQ_BASE_URL", "https://api.groq.com/openai/v1"),
         temperature=0.0,
@@ -306,3 +306,69 @@ if __name__ == "__main__":
     dataset = generate_eval_dataset()
     result = score_dataset(dataset)
     print_report(result, label="DocIntel eval")
+
+
+# =============================================================================
+# Part D: generation metrics on the golden set — kept apart from retrieval
+# =============================================================================
+# Only the two GENERATION metrics run here (faithfulness, answer_relevancy).
+# Retrieval quality is scored by retrieval_eval.py with recall@k/MRR/nDCG
+# against labeled evidence — deterministic and free — so it's never mixed
+# into, or blended with, these LLM-judged numbers. See retrieval_eval.py's
+# docstring for why the two halves stay separate.
+#
+# chart_only is EXCLUDED from RAGAS on purpose: RAGAS's judge is text-only,
+# so "Q3 revenue was 52.3 [1]" against an image context can't be checked —
+# the judge would see only the caption/OCR text and mark a correct
+# pixel-derived claim unfaithful (or an OCR-copied wrong one faithful).
+# chart_only's generation metric is chart_eval.py's deterministic accuracy
+# against the data the charts were rendered from.
+#
+# Budget: ~4 judge calls/row on a 200K tokens/DAY free cap -> the full set
+# takes several days. generate_golden_dataset() is resumable row by row and
+# paced (PACE_SECONDS), the same fail-soft pattern as the TOKEN BUDGET notes.
+
+GENERATION_METRICS = [faithfulness, answer_relevancy]
+GENERATION_CACHE = Path(__file__).resolve().parent.parent / "eval" / "generation_cache.json"
+PACE_SECONDS = 3.0
+
+
+def generate_golden_dataset(questions: list[dict] | None = None, top_k: int = 5,
+                            cache_path: Path = GENERATION_CACHE) -> dict:
+    import time
+    from .config import settings
+    from .eval_data import GOLDEN_SET
+    from .retrieval_eval import build_retriever
+
+    questions = [q for q in (GOLDEN_SET if questions is None else questions) if q["category"] != "chart_only"]
+    rows = json.loads(cache_path.read_text()) if cache_path.exists() else []
+    done = {r["question"] for r in rows}
+    retriever, _ = build_retriever(settings.chunk_size, hybrid=True, images=True, index_dir=settings.index_dir)
+    reranker, llm = Reranker(), LLMClient()
+    for q in questions:
+        if q["question"] in done:
+            continue
+        results = reranker.rerank(q["question"], retriever.search(q["question"], top_k=20, candidates=20), top_k=top_k)
+        gen = generate_answer(q["question"], results, llm)
+        rows.append({"question": q["question"], "answer": gen["answer"], "category": q["category"],
+                     "contexts": [r.chunk.text for r in results] or [""], "ground_truth": q["ground_truth"]})
+        cache_path.parent.mkdir(exist_ok=True)
+        cache_path.write_text(json.dumps(rows, indent=1))
+        time.sleep(PACE_SECONDS)
+    return {k: [r[k] for r in rows] for k in ("question", "answer", "contexts", "ground_truth", "category")}
+
+
+def score_generation(dataset: dict, run_config: RunConfig | None = None) -> dict:
+    """Faithfulness + answer relevancy, aggregate and per category."""
+    cats = dataset["category"]
+    ds = {k: v for k, v in dataset.items() if k != "category"}
+    result = evaluate(Dataset.from_dict(ds), metrics=GENERATION_METRICS, llm=_judge_llm(),
+                      embeddings=_DocIntelRagasEmbeddings(), raise_exceptions=False,
+                      run_config=run_config or FAST_FAIL_RUN_CONFIG)
+    out = {"n": len(cats), "aggregate": {m.name: float(np.nanmean(result[m.name])) for m in GENERATION_METRICS}}
+    for c in ("full", "partial", "out_of_scope"):
+        idx = [i for i, x in enumerate(cats) if x == c]
+        if idx:
+            out[c] = {"n": len(idx), **{m.name: float(np.nanmean([result[m.name][i] for i in idx]))
+                                       for m in GENERATION_METRICS}}
+    return out

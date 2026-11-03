@@ -1,0 +1,4790 @@
+{
+ "config": "adaptive retrieval ON",
+ "seconds": 102.9,
+ "rows": [
+  {
+   "question": "How many days do I have to return something for a refund?",
+   "category": "full",
+   "top_score": 5.771,
+   "top_ids": [
+    "5a9800b6",
+    "7aaa34ca",
+    "3213342b"
+   ],
+   "top_sources": [
+    [
+     "billing.txt",
+     null
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     41
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     28
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     5.771
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How many days do I have to return something for a refund?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "If I cancel my subscription, do I get money back for the rest of the month?",
+   "category": "full",
+   "top_score": 0.58,
+   "top_ids": [
+    "5a9800b6",
+    "3213342b",
+    "2f53f51d"
+   ],
+   "top_sources": [
+    [
+     "billing.txt",
+     null
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     28
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     45
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     0.58
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "If I cancel my subscription, do I get money back for the rest of the month?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How long does standard shipping usually take?",
+   "category": "full",
+   "top_score": 9.063,
+   "top_ids": [
+    "2362ec42",
+    "5a9800b6",
+    "95c1be04"
+   ],
+   "top_sources": [
+    [
+     "shipping.txt",
+     null
+    ],
+    [
+     "billing.txt",
+     null
+    ],
+    [
+     "contact.txt",
+     null
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     9.063
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How long does standard shipping usually take?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "Can I get my order the next day if I order in the morning?",
+   "category": "full",
+   "top_score": 3.252,
+   "top_ids": [
+    "2362ec42",
+    "262764bb",
+    "95c1be04"
+   ],
+   "top_sources": [
+    [
+     "shipping.txt",
+     null
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     42
+    ],
+    [
+     "contact.txt",
+     null
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     3.252
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Can I get my order the next day if I order in the morning?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "I forgot my password, how do I get back into my account?",
+   "category": "full",
+   "top_score": -1.307,
+   "top_ids": [
+    "92749f8d",
+    "35a7f608",
+    "5a9a21ba"
+   ],
+   "top_sources": [
+    [
+     "account_help.txt",
+     null
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     46
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     46
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     -1.307
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "I forgot my password, how do I get back into my account?"
+     ]
+    ],
+    "llm_checks": [
+     true
+    ]
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What app do I need for two-factor login?",
+   "category": "full",
+   "top_score": 3.743,
+   "top_ids": [
+    "92749f8d",
+    "2f569787",
+    "778539af"
+   ],
+   "top_sources": [
+    [
+     "account_help.txt",
+     null
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     38
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     38
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     3.743
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What app do I need for two-factor login?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "My payment failed with something called ERR_2043, what does that mean?",
+   "category": "full",
+   "top_score": 5.684,
+   "top_ids": [
+    "c5122253",
+    "3213342b",
+    "634f8232"
+   ],
+   "top_sources": [
+    [
+     "errors.txt",
+     null
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     28
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     26
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     5.684
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "My payment failed with something called ERR_2043, what does that mean?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "Is my data encrypted?",
+   "category": "full",
+   "top_score": 6.005,
+   "top_ids": [
+    "248f0a71",
+    "dced3397",
+    "842e545d"
+   ],
+   "top_sources": [
+    [
+     "security.txt",
+     null
+    ],
+    [
+     "iso27001.pdf",
+     22
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     53
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     6.005
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Is my data encrypted?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How many API calls am I allowed to make per minute?",
+   "category": "full",
+   "top_score": 6.53,
+   "top_ids": [
+    "fa48c97f",
+    "279d24f9",
+    "87ac5e2f"
+   ],
+   "top_sources": [
+    [
+     "api_docs.txt",
+     null
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     38
+    ],
+    [
+     "iso27001.pdf",
+     3
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     6.53
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How many API calls am I allowed to make per minute?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How do I authenticate to the API?",
+   "category": "full",
+   "top_score": 7.186,
+   "top_ids": [
+    "fa48c97f",
+    "92749f8d",
+    "2f569787"
+   ],
+   "top_sources": [
+    [
+     "api_docs.txt",
+     null
+    ],
+    [
+     "account_help.txt",
+     null
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     38
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     7.186
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How do I authenticate to the API?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How many points do I earn per dollar I spend?",
+   "category": "full",
+   "top_score": 3.549,
+   "top_ids": [
+    "726df6c8",
+    "6de191c7",
+    "d4a88a32"
+   ],
+   "top_sources": [
+    [
+     "loyalty.txt",
+     null
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     2
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     46
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     3.549
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How many points do I earn per dollar I spend?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "Do my reward points ever expire?",
+   "category": "full",
+   "top_score": 6.205,
+   "top_ids": [
+    "726df6c8",
+    "7aaa34ca",
+    "ffa3e19a"
+   ],
+   "top_sources": [
+    [
+     "loyalty.txt",
+     null
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     41
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     40
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     6.205
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Do my reward points ever expire?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What are your support hours?",
+   "category": "full",
+   "top_score": 7.277,
+   "top_ids": [
+    "95c1be04",
+    "53ec4e92",
+    "57407b65"
+   ],
+   "top_sources": [
+    [
+     "contact.txt",
+     null
+    ],
+    [
+     "iso27001.pdf",
+     3
+    ],
+    [
+     "iso27001.pdf",
+     3
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     7.277
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What are your support hours?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "Can I cancel my subscription anytime, and will I get a partial refund for the days I didn't use?",
+   "category": "full",
+   "top_score": 6.016,
+   "top_ids": [
+    "5a9800b6",
+    "2f53f51d",
+    "8efb1dea"
+   ],
+   "top_sources": [
+    [
+     "billing.txt",
+     null
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     45
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     46
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     6.016
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Can I cancel my subscription anytime, and will I get a partial refund for the days I didn't use?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What's the refund policy, and how long does international shipping take?",
+   "category": "partial",
+   "top_score": 2.76,
+   "top_ids": [
+    "5a9800b6",
+    "2362ec42",
+    "6b865793"
+   ],
+   "top_sources": [
+    [
+     "billing.txt",
+     null
+    ],
+    [
+     "shipping.txt",
+     null
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     48
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     2.76
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What's the refund policy, and how long does international shipping take?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How do I reset my password, and does 2FA work over SMS?",
+   "category": "partial",
+   "top_score": 2.134,
+   "top_ids": [
+    "92749f8d",
+    "7a6705b4",
+    "3f49ba11"
+   ],
+   "top_sources": [
+    [
+     "account_help.txt",
+     null
+    ],
+    [
+     "iso27001.pdf",
+     3
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     44
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     2.134
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How do I reset my password, and does 2FA work over SMS?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What's the API rate limit, and is there a higher limit for enterprise customers?",
+   "category": "partial",
+   "top_score": -2.668,
+   "top_ids": [
+    "6e46363f",
+    "fa48c97f",
+    "a56fdc52"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     33
+    ],
+    [
+     "api_docs.txt",
+     null
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     32
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     -2.668
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What's the API rate limit, and is there a higher limit for enterprise customers?"
+     ]
+    ],
+    "llm_checks": [
+     true
+    ]
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6309297535714575
+  },
+  {
+   "question": "Is my data encrypted, and can I request my data be deleted?",
+   "category": "partial",
+   "top_score": 0.797,
+   "top_ids": [
+    "248f0a71",
+    "dced3397",
+    "65f3497b"
+   ],
+   "top_sources": [
+    [
+     "security.txt",
+     null
+    ],
+    [
+     "iso27001.pdf",
+     22
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     33
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     0.797
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Is my data encrypted, and can I request my data be deleted?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What's your support email response time, and do you offer phone support?",
+   "category": "partial",
+   "top_score": 4.617,
+   "top_ids": [
+    "95c1be04",
+    "53ec4e92",
+    "35a7f608"
+   ],
+   "top_sources": [
+    [
+     "contact.txt",
+     null
+    ],
+    [
+     "iso27001.pdf",
+     3
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     46
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     4.617
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What's your support email response time, and do you offer phone support?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How do reward points get redeemed, and can they be transferred to another account?",
+   "category": "partial",
+   "top_score": 4.644,
+   "top_ids": [
+    "726df6c8",
+    "ffa3e19a",
+    "51acb1a3"
+   ],
+   "top_sources": [
+    [
+     "loyalty.txt",
+     null
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     40
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     37
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     4.644
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How do reward points get redeemed, and can they be transferred to another account?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What causes a gateway timeout error, and is there a way to get notified automatically when it happens?",
+   "category": "partial",
+   "top_score": 2.093,
+   "top_ids": [
+    "c5122253",
+    "1ede7b29",
+    "fc497dfd"
+   ],
+   "top_sources": [
+    [
+     "errors.txt",
+     null
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     59
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     59
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     2.093
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What causes a gateway timeout error, and is there a way to get notified automatically when it happens?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "Who is the CEO of this company?",
+   "category": "out_of_scope",
+   "top_score": -7.286,
+   "top_ids": [
+    "57407b65",
+    "f27156c1",
+    "0c5c5346"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     3
+    ],
+    [
+     "2506.18027v3.pdf",
+     10
+    ],
+    [
+     "iso27001.pdf",
+     3
+    ]
+   ],
+   "adaptive": {
+    "attempts": 3,
+    "top_scores": [
+     -7.286,
+     -7.286,
+     -7.286
+    ],
+    "evidence": "insufficient",
+    "strategies": [
+     "original",
+     "multi_query",
+     "hyde"
+    ],
+    "queries": [
+     [
+      "Who is the CEO of this company?"
+     ],
+     [
+      "Identify the Chief Executive Officer of the organization",
+      "Name the individual serving as the company's Chief Executive Officer",
+      "Who holds the position of Chief Executive Officer at this corporation"
+     ],
+     [
+      "The current Chief Executive Officer of the company is Sarah Jenkins, who assumed the role in March 2021 following a board transition."
+     ]
+    ],
+    "llm_checks": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "question": "Can I pay my subscription in Bitcoin?",
+   "category": "out_of_scope",
+   "top_score": -7.906,
+   "top_ids": [
+    "5a9800b6",
+    "3a68c350",
+    "df0bcada"
+   ],
+   "top_sources": [
+    [
+     "billing.txt",
+     null
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     43
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     43
+    ]
+   ],
+   "adaptive": {
+    "attempts": 3,
+    "top_scores": [
+     -10.201,
+     -7.906,
+     -7.906
+    ],
+    "evidence": "insufficient",
+    "strategies": [
+     "original",
+     "multi_query",
+     "hyde"
+    ],
+    "queries": [
+     [
+      "Can I pay my subscription in Bitcoin?"
+     ],
+     [
+      "Acceptance of cryptocurrency as a valid payment method for subscription fees",
+      "Policy regarding the use of Bitcoin for recurring service charges",
+      "Permitted digital currencies for settling subscription invoices"
+     ],
+     [
+      "Yes, we accept Bitcoin as a valid payment method for all subscription tiers. To complete your purchase, please navigate to the billing settings and select \"Cryptocurrency\" from the available payment options."
+     ]
+    ],
+    "llm_checks": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "question": "What's the weather like where your headquarters is?",
+   "category": "out_of_scope",
+   "top_score": -8.649,
+   "top_ids": [
+    "57407b65",
+    "5f973b9d",
+    "0c5c5346"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     3
+    ],
+    [
+     "iso27001.pdf",
+     3
+    ],
+    [
+     "iso27001.pdf",
+     3
+    ]
+   ],
+   "adaptive": {
+    "attempts": 3,
+    "top_scores": [
+     -8.649,
+     -8.649,
+     -8.649
+    ],
+    "evidence": "insufficient",
+    "strategies": [
+     "original",
+     "multi_query",
+     "hyde"
+    ],
+    "queries": [
+     [
+      "What's the weather like where your headquarters is?"
+     ],
+     [
+      "Current meteorological conditions at the company's primary headquarters location",
+      "Climate data and weather forecast for the main corporate office site",
+      "Atmospheric conditions at the registered principal place of business"
+     ],
+     [
+      "The current weather conditions at our headquarters in Seattle are overcast with a light drizzle, and the temperature is hovering around 55 degrees Fahrenheit."
+     ]
+    ],
+    "llm_checks": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "question": "Do you have a mobile app for iPad?",
+   "category": "out_of_scope",
+   "top_score": -7.981,
+   "top_ids": [
+    "53ec4e92",
+    "c2933ded",
+    "2f569787"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     3
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     34
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     38
+    ]
+   ],
+   "adaptive": {
+    "attempts": 3,
+    "top_scores": [
+     -10.636,
+     -7.981,
+     -7.981
+    ],
+    "evidence": "insufficient",
+    "strategies": [
+     "original",
+     "multi_query",
+     "hyde"
+    ],
+    "queries": [
+     [
+      "Do you have a mobile app for iPad?"
+     ],
+     [
+      "Availability of iPad-compatible mobile application",
+      "Does the organization provide a dedicated iPad app?",
+      "Inquiry regarding tablet application support for iPad devices"
+     ],
+     [
+      "Yes, we offer a fully optimized mobile app for iPad that is available for download directly from the App Store."
+     ]
+    ],
+    "llm_checks": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "question": "What's your company's stock ticker symbol?",
+   "category": "out_of_scope",
+   "top_score": -8.782,
+   "top_ids": [
+    "img-halden-tools-fy2025-SYNTHETIC-p5-0",
+    "db87d6c4",
+    "c2933ded"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     5
+    ],
+    [
+     "iso27001.pdf",
+     26
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     34
+    ]
+   ],
+   "adaptive": {
+    "attempts": 3,
+    "top_scores": [
+     -8.782,
+     -8.782,
+     -8.782
+    ],
+    "evidence": "insufficient",
+    "strategies": [
+     "original",
+     "multi_query",
+     "hyde"
+    ],
+    "queries": [
+     [
+      "What's your company's stock ticker symbol?"
+     ],
+     [
+      "Corporate stock exchange ticker symbol",
+      "Official securities trading symbol",
+      "Listed equity ticker identifier"
+     ],
+     [
+      "Our company's stock ticker symbol is XYZ, which is listed on the New York Stock Exchange."
+     ]
+    ],
+    "llm_checks": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "question": "Can you recommend a good recipe for banana bread?",
+   "category": "out_of_scope",
+   "top_score": -9.083,
+   "top_ids": [
+    "79bf3cf2",
+    "5090542d",
+    "4ed4ee6e"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     3
+    ],
+    [
+     "iso27001.pdf",
+     16
+    ],
+    [
+     "2506.18027v3.pdf",
+     8
+    ]
+   ],
+   "adaptive": {
+    "attempts": 3,
+    "top_scores": [
+     -11.126,
+     -9.083,
+     -9.083
+    ],
+    "evidence": "insufficient",
+    "strategies": [
+     "original",
+     "multi_query",
+     "hyde"
+    ],
+    "queries": [
+     [
+      "Can you recommend a good recipe for banana bread?"
+     ],
+     [
+      "Traditional banana bread recipe with ingredient list and baking instructions",
+      "Step-by-step guide to preparing classic banana loaf cake",
+      "Detailed method for baking homemade banana bread"
+     ],
+     [
+      "A classic banana bread recipe calls for three ripe bananas, one cup of sugar, half a cup of melted butter, two eggs, one teaspoon of vanilla extract, one and a half cups of all-purpose flour, one teaspoon of baking soda, and a pinch of salt. Mix the wet ingredients with the mashed bananas, fold in the dry ingredients, and bake at 350\u00b0F for 50 to 60 minutes until a toothpick inserted into the center comes out clean."
+     ]
+    ],
+    "llm_checks": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "question": "Who is responsible for setting up the information security policy?",
+   "category": "full",
+   "top_score": 5.421,
+   "top_ids": [
+    "b4d50bbb",
+    "34143149",
+    "e77af557"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     9
+    ],
+    [
+     "iso27001.pdf",
+     9
+    ],
+    [
+     "iso27001.pdf",
+     17
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     5.421
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Who is responsible for setting up the information security policy?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "Does the security policy have to be shared outside the company?",
+   "category": "full",
+   "top_score": -4.075,
+   "top_ids": [
+    "34143149",
+    "59107d5f",
+    "b4d50bbb"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     9
+    ],
+    [
+     "iso27001.pdf",
+     20
+    ],
+    [
+     "iso27001.pdf",
+     9
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     -4.075
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Does the security policy have to be shared outside the company?"
+     ]
+    ],
+    "llm_checks": [
+     true
+    ]
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How often does the organization need to carry out information security risk assessments?",
+   "category": "full",
+   "top_score": 3.287,
+   "top_ids": [
+    "0594bc70",
+    "f482401c",
+    "57be0065"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     14
+    ],
+    [
+     "iso27001.pdf",
+     10
+    ],
+    [
+     "iso27001.pdf",
+     14
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     3.287
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How often does the organization need to carry out information security risk assessments?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "mrr": 0.0,
+   "ndcg@10": 0.0
+  },
+  {
+   "question": "What has to be in a Statement of Applicability?",
+   "category": "full",
+   "top_score": 3.607,
+   "top_ids": [
+    "fda99af4",
+    "6aa24c15",
+    "0c5c5346"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     10
+    ],
+    [
+     "iso27001.pdf",
+     8
+    ],
+    [
+     "iso27001.pdf",
+     3
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     3.607
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What has to be in a Statement of Applicability?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 0.5,
+   "recall@10": 0.5,
+   "mrr": 1.0,
+   "ndcg@10": 0.6131471927654584
+  },
+  {
+   "question": "Who signs off on the risk treatment plan?",
+   "category": "full",
+   "top_score": -1.782,
+   "top_ids": [
+    "6587b86c",
+    "57be0065",
+    "154d2bc2"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     11
+    ],
+    [
+     "iso27001.pdf",
+     14
+    ],
+    [
+     "iso27001.pdf",
+     10
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     -1.782
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Who signs off on the risk treatment plan?"
+     ]
+    ],
+    "llm_checks": [
+     true
+    ]
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "Do our security objectives need to be measurable?",
+   "category": "full",
+   "top_score": 5.001,
+   "top_ids": [
+    "542d2861",
+    "6b192c99",
+    "b51e36e3"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     11
+    ],
+    [
+     "iso27001.pdf",
+     11
+    ],
+    [
+     "iso27001.pdf",
+     5
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     5.001
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Do our security objectives need to be measurable?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.6309297535714575
+  },
+  {
+   "question": "What do employees need to be aware of under the ISMS?",
+   "category": "full",
+   "top_score": 2.635,
+   "top_ids": [
+    "a280daf1",
+    "92bef8fa",
+    "e77af557"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     12
+    ],
+    [
+     "iso27001.pdf",
+     12
+    ],
+    [
+     "iso27001.pdf",
+     17
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     2.635
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What do employees need to be aware of under the ISMS?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What are internal audits supposed to check?",
+   "category": "full",
+   "top_score": 3.026,
+   "top_ids": [
+    "2beed52e",
+    "97cc0e5b",
+    "36a6e466"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     14
+    ],
+    [
+     "iso27001.pdf",
+     15
+    ],
+    [
+     "iso27001.pdf",
+     14
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     3.026
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What are internal audits supposed to check?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What needs to be covered in a management review of the ISMS?",
+   "category": "full",
+   "top_score": 1.097,
+   "top_ids": [
+    "351c4ce0",
+    "30ee8bee",
+    "a75ebb03"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     15
+    ],
+    [
+     "iso27001.pdf",
+     15
+    ],
+    [
+     "iso27001.pdf",
+     16
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     1.097
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What needs to be covered in a management review of the ISMS?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6309297535714575
+  },
+  {
+   "question": "What should we do when we find a nonconformity?",
+   "category": "full",
+   "top_score": 3.537,
+   "top_ids": [
+    "5090542d",
+    "d72e9ffa",
+    "a75ebb03"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     16
+    ],
+    [
+     "iso27001.pdf",
+     16
+    ],
+    [
+     "iso27001.pdf",
+     16
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     3.537
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What should we do when we find a nonconformity?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5
+  },
+  {
+   "question": "How should internal auditors be selected?",
+   "category": "full",
+   "top_score": 1.204,
+   "top_ids": [
+    "2beed52e",
+    "0bfdf241",
+    "97cc0e5b"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     14
+    ],
+    [
+     "iso27001.pdf",
+     15
+    ],
+    [
+     "iso27001.pdf",
+     15
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     1.204
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How should internal auditors be selected?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6309297535714575
+  },
+  {
+   "question": "Can we leave out a few requirements from clauses 4-10 and still claim we conform?",
+   "category": "full",
+   "top_score": 3.832,
+   "top_ids": [
+    "4ebb3817",
+    "0c5c5346",
+    "993e56f2"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     7
+    ],
+    [
+     "iso27001.pdf",
+     3
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     54
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     3.832
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Can we leave out a few requirements from clauses 4-10 and still claim we conform?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What does the standard say about security for people working from home?",
+   "category": "full",
+   "top_score": -4.525,
+   "top_ids": [
+    "59107d5f",
+    "8edd1ad6",
+    "78c5cba9"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     20
+    ],
+    [
+     "iso27001.pdf",
+     7
+    ],
+    [
+     "iso27001.pdf",
+     20
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     -4.525
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What does the standard say about security for people working from home?"
+     ]
+    ],
+    "llm_checks": [
+     true
+    ]
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "Do we have to run background checks on new hires?",
+   "category": "full",
+   "top_score": -5.152,
+   "top_ids": [
+    "723a177a",
+    "95ccfec1",
+    "2beed52e"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     20
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     39
+    ],
+    [
+     "iso27001.pdf",
+     14
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     -5.152
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Do we have to run background checks on new hires?"
+     ]
+    ],
+    "llm_checks": [
+     true
+    ]
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What's required to manage security risk from suppliers?",
+   "category": "full",
+   "top_score": 6.613,
+   "top_ids": [
+    "b2be4bf9",
+    "5156654a",
+    "458c7543"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     18
+    ],
+    [
+     "iso27001.pdf",
+     18
+    ],
+    [
+     "iso27001.pdf",
+     18
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     6.613
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What's required to manage security risk from suppliers?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What is the clear desk rule?",
+   "category": "full",
+   "top_score": 5.852,
+   "top_ids": [
+    "246d5359",
+    "991fa6c7",
+    "21d8b16a"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     21
+    ],
+    [
+     "iso27001.pdf",
+     21
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     20
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     5.852
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What is the clear desk rule?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What has to happen to old laptops with storage before we get rid of them?",
+   "category": "full",
+   "top_score": -8.559,
+   "top_ids": [
+    "5939a7c6",
+    "dced3397",
+    "246d5359"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     21
+    ],
+    [
+     "iso27001.pdf",
+     22
+    ],
+    [
+     "iso27001.pdf",
+     21
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     -8.559
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What has to happen to old laptops with storage before we get rid of them?"
+     ]
+    ],
+    "llm_checks": [
+     true
+    ]
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How should developer access to source code be controlled?",
+   "category": "full",
+   "top_score": 6.952,
+   "top_ids": [
+    "6f94e843",
+    "879cb607",
+    "e6887ca5"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     21
+    ],
+    [
+     "iso27001.pdf",
+     21
+    ],
+    [
+     "iso27001.pdf",
+     13
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     6.952
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How should developer access to source code be controlled?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What does ISO 27001 require when using cloud services?",
+   "category": "full",
+   "top_score": 1.055,
+   "top_ids": [
+    "8edd1ad6",
+    "6aa24c15",
+    "458c7543"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     7
+    ],
+    [
+     "iso27001.pdf",
+     8
+    ],
+    [
+     "iso27001.pdf",
+     18
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     1.055
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What does ISO 27001 require when using cloud services?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5
+  },
+  {
+   "question": "What should we do with lessons learned from security incidents?",
+   "category": "full",
+   "top_score": 1.067,
+   "top_ids": [
+    "89eb48e5",
+    "335eb677",
+    "11a9a5f6"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     19
+    ],
+    [
+     "iso27001.pdf",
+     19
+    ],
+    [
+     "iso27001.pdf",
+     18
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     1.067
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What should we do with lessons learned from security incidents?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6309297535714575
+  },
+  {
+   "question": "How should admin or privileged access be handled?",
+   "category": "full",
+   "top_score": 0.234,
+   "top_ids": [
+    "879cb607",
+    "20616e76",
+    "b8365d46"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     21
+    ],
+    [
+     "iso27001.pdf",
+     18
+    ],
+    [
+     "iso27001.pdf",
+     23
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     0.234
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How should admin or privileged access be handled?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What do we need to consider when defining the scope of the ISMS?",
+   "category": "full",
+   "top_score": 0.872,
+   "top_ids": [
+    "6aa24c15",
+    "7a6705b4",
+    "bc35d8c5"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     8
+    ],
+    [
+     "iso27001.pdf",
+     3
+    ],
+    [
+     "iso27001.pdf",
+     9
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     0.872
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What do we need to consider when defining the scope of the ISMS?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How often must top management review the ISMS, and what's the longest allowed gap between reviews?",
+   "category": "partial",
+   "top_score": -0.715,
+   "top_ids": [
+    "30ee8bee",
+    "c36a1fc0",
+    "351c4ce0"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     15
+    ],
+    [
+     "iso27001.pdf",
+     3
+    ],
+    [
+     "iso27001.pdf",
+     15
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     -0.715
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How often must top management review the ISMS, and what's the longest allowed gap between reviews?"
+     ]
+    ],
+    "llm_checks": [
+     true
+    ]
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "Does the standard require a disciplinary process, and what penalties should it apply?",
+   "category": "partial",
+   "top_score": -2.047,
+   "top_ids": [
+    "59ad6c4b",
+    "57407b65",
+    "0c5c5346"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     20
+    ],
+    [
+     "iso27001.pdf",
+     3
+    ],
+    [
+     "iso27001.pdf",
+     3
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     -2.047
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Does the standard require a disciplinary process, and what penalties should it apply?"
+     ]
+    ],
+    "llm_checks": [
+     true
+    ]
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "Is threat intelligence required, and which threat feeds should we subscribe to?",
+   "category": "partial",
+   "top_score": 0.209,
+   "top_ids": [
+    "9fc33199",
+    "b51e36e3",
+    "0c3a1396"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     17
+    ],
+    [
+     "iso27001.pdf",
+     5
+    ],
+    [
+     "iso27001.pdf",
+     5
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     0.209
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Is threat intelligence required, and which threat feeds should we subscribe to?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What's the annual fee on the Neo credit card?",
+   "category": "full",
+   "top_score": 0.105,
+   "top_ids": [
+    "c1472c8c",
+    "7c37c56c",
+    "f55006a0"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     11
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     2
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     6
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     0.105
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What's the annual fee on the Neo credit card?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5
+  },
+  {
+   "question": "How much is the joining fee for the Atlas card?",
+   "category": "full",
+   "top_score": 0.316,
+   "top_ids": [
+    "c1472c8c",
+    "7c37c56c",
+    "47ea4e4d"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     11
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     2
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     4
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     0.316
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How much is the joining fee for the Atlas card?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5
+  },
+  {
+   "question": "How much do I have to spend to get the Airtel Axis card's annual fee waived?",
+   "category": "full",
+   "top_score": 4.644,
+   "top_ids": [
+    "fd4696c1",
+    "81f25bb6",
+    "2e0463de"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     3
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     7
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     3
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     4.644
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How much do I have to spend to get the Airtel Axis card's annual fee waived?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What interest rate do most Axis credit cards charge?",
+   "category": "full",
+   "top_score": 7.225,
+   "top_ids": [
+    "044c414a",
+    "eca31752",
+    "2317c9cf"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     14
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     12
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     13
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     7.225
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What interest rate do most Axis credit cards charge?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5
+  },
+  {
+   "question": "What's the monthly interest rate on the Burgundy Private card?",
+   "category": "full",
+   "top_score": 7.982,
+   "top_ids": [
+    "eca31752",
+    "c1472c8c",
+    "499aa848"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     12
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     11
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     4
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     7.982
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What's the monthly interest rate on the Burgundy Private card?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How long is the interest-free period on purchases?",
+   "category": "full",
+   "top_score": 8.746,
+   "top_ids": [
+    "8088d61a",
+    "f1ef3967",
+    "5a9800b6"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     34
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     34
+    ],
+    [
+     "billing.txt",
+     null
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     8.746
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How long is the interest-free period on purchases?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6309297535714575
+  },
+  {
+   "question": "When do I lose the interest-free period?",
+   "category": "full",
+   "top_score": 7.402,
+   "top_ids": [
+    "8088d61a",
+    "f1ef3967",
+    "7e355385"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     34
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     34
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     34
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     7.402
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "When do I lose the interest-free period?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5
+  },
+  {
+   "question": "What's the penalty for going over my credit limit?",
+   "category": "full",
+   "top_score": 4.247,
+   "top_ids": [
+    "f1ed2e27",
+    "0d3e5c8c",
+    "1a78fbb6"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     21
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     16
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     32
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     4.247
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What's the penalty for going over my credit limit?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "Is there a charge for paying rent with the credit card?",
+   "category": "full",
+   "top_score": 3.624,
+   "top_ids": [
+    "efacb746",
+    "d1966c04",
+    "1528e57e"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     39
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     22
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     19
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     3.624
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Is there a charge for paying rent with the credit card?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6309297535714575
+  },
+  {
+   "question": "What's the forex markup on the Reserve card?",
+   "category": "full",
+   "top_score": -3.226,
+   "top_ids": [
+    "915846cd",
+    "2e97d214",
+    "d4c5a812"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     39
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     18
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     5
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     -3.226
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What's the forex markup on the Reserve card?"
+     ]
+    ],
+    "llm_checks": [
+     true
+    ]
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6309297535714575
+  },
+  {
+   "question": "When does the fuel transaction fee kick in?",
+   "category": "full",
+   "top_score": 2.413,
+   "top_ids": [
+    "3b893353",
+    "dbf2f353",
+    "5d0421e8"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     19
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     22
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     22
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     2.413
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "When does the fuel transaction fee kick in?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.6309297535714575
+  },
+  {
+   "question": "How many days after my statement date is the payment due?",
+   "category": "full",
+   "top_score": 5.473,
+   "top_ids": [
+    "909602b7",
+    "5ee1a7aa",
+    "7e355385"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     49
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     35
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     34
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     5.473
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How many days after my statement date is the payment due?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "mrr": 0.0,
+   "ndcg@10": 0.0
+  },
+  {
+   "question": "When does Axis report an account as past due to the credit bureaus?",
+   "category": "full",
+   "top_score": 7.233,
+   "top_ids": [
+    "6137dbc0",
+    "c44389c2",
+    "d24e3eab"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     50
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     52
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     51
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     7.233
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "When does Axis report an account as past due to the credit bureaus?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What happens to my reward points if I close my card?",
+   "category": "full",
+   "top_score": 5.423,
+   "top_ids": [
+    "60090a66",
+    "7aaa34ca",
+    "5feb9b38"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     45
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     41
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     40
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     5.423
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What happens to my reward points if I close my card?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6309297535714575
+  },
+  {
+   "question": "What number do I call to report a lost card?",
+   "category": "full",
+   "top_score": 7.013,
+   "top_ids": [
+    "5a9a21ba",
+    "e74a962b",
+    "224fffec"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     46
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     48
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     47
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     7.013
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What number do I call to report a lost card?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What extra fee is charged if I miss the minimum payment two months running?",
+   "category": "full",
+   "top_score": 2.182,
+   "top_ids": [
+    "0d3e5c8c",
+    "21d8b16a",
+    "7a5c1d20"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     16
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     20
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     44
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     2.182
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What extra fee is charged if I miss the minimum payment two months running?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "Can I use my card for foreign currency purchases in Nepal?",
+   "category": "full",
+   "top_score": 6.054,
+   "top_ids": [
+    "a264a304",
+    "afd6fcfc",
+    "2a0cb184"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     55
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     55
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     55
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     6.054
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Can I use my card for foreign currency purchases in Nepal?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How long do I have to report a mistake on my statement?",
+   "category": "full",
+   "top_score": -0.527,
+   "top_ids": [
+    "54b25fa7",
+    "bf8c72d8",
+    "46ef27a9"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     36
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     56
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     50
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     -0.527
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How long do I have to report a mistake on my statement?"
+     ]
+    ],
+    "llm_checks": [
+     true
+    ]
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6309297535714575
+  },
+  {
+   "question": "What's the annual fee on the Magnus card, and what airport lounge access does it come with?",
+   "category": "partial",
+   "top_score": 2.743,
+   "top_ids": [
+    "c1472c8c",
+    "13e9eaba",
+    "621c35d0"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     11
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     5
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     15
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     2.743
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What's the annual fee on the Magnus card, and what airport lounge access does it come with?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 0.0,
+   "recall@10": 0.0,
+   "mrr": 0.0,
+   "ndcg@10": 0.0
+  },
+  {
+   "question": "What's the Neo card's annual fee and its reward rate on dining?",
+   "category": "partial",
+   "top_score": -5.68,
+   "top_ids": [
+    "c1472c8c",
+    "f55006a0",
+    "6de191c7"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     11
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     6
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     2
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     -5.68
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What's the Neo card's annual fee and its reward rate on dining?"
+     ]
+    ],
+    "llm_checks": [
+     true
+    ]
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6309297535714575
+  },
+  {
+   "question": "What's the over-limit fee, and can I get it waived by calling customer care?",
+   "category": "partial",
+   "top_score": 0.423,
+   "top_ids": [
+    "f1ed2e27",
+    "0d3e5c8c",
+    "1a78fbb6"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     21
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     16
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     32
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     0.423
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What's the over-limit fee, and can I get it waived by calling customer care?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "Which clustering algorithm does the paper use to strip headers and footers?",
+   "category": "full",
+   "top_score": 4.981,
+   "top_ids": [
+    "65358578",
+    "img-2506.18027v3-p4-0",
+    "4706ff14"
+   ],
+   "top_sources": [
+    [
+     "2506.18027v3.pdf",
+     4
+    ],
+    [
+     "2506.18027v3.pdf",
+     4
+    ],
+    [
+     "2506.18027v3.pdf",
+     8
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     4.981
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Which clustering algorithm does the paper use to strip headers and footers?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "Why is the header/footer removal run every 10 pages instead of on the whole PDF?",
+   "category": "full",
+   "top_score": 4.06,
+   "top_ids": [
+    "661ef4ff",
+    "1c5c2c9c",
+    "65358578"
+   ],
+   "top_sources": [
+    [
+     "2506.18027v3.pdf",
+     4
+    ],
+    [
+     "2506.18027v3.pdf",
+     5
+    ],
+    [
+     "2506.18027v3.pdf",
+     4
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     4.06
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Why is the header/footer removal run every 10 pages instead of on the whole PDF?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.2,
+   "ndcg@10": 0.38685280723454163
+  },
+  {
+   "question": "What tool converts the PDFs to markdown?",
+   "category": "full",
+   "top_score": 7.944,
+   "top_ids": [
+    "451b8b77",
+    "b20d4e58",
+    "c33d30ff"
+   ],
+   "top_sources": [
+    [
+     "2506.18027v3.pdf",
+     4
+    ],
+    [
+     "2506.18027v3.pdf",
+     1
+    ],
+    [
+     "2506.18027v3.pdf",
+     3
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     7.944
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What tool converts the PDFs to markdown?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What model writes the image captions in their system?",
+   "category": "full",
+   "top_score": 3.696,
+   "top_ids": [
+    "2e9cc5cf",
+    "a4f6b389",
+    "b20d4e58"
+   ],
+   "top_sources": [
+    [
+     "2506.18027v3.pdf",
+     5
+    ],
+    [
+     "2506.18027v3.pdf",
+     5
+    ],
+    [
+     "2506.18027v3.pdf",
+     1
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     3.696
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What model writes the image captions in their system?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6309297535714575
+  },
+  {
+   "question": "How do they store tables more compactly?",
+   "category": "full",
+   "top_score": -7.303,
+   "top_ids": [
+    "1c4a958e",
+    "2e9cc5cf",
+    "c33d30ff"
+   ],
+   "top_sources": [
+    [
+     "2506.18027v3.pdf",
+     5
+    ],
+    [
+     "2506.18027v3.pdf",
+     5
+    ],
+    [
+     "2506.18027v3.pdf",
+     3
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     -7.303
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How do they store tables more compactly?"
+     ]
+    ],
+    "llm_checks": [
+     true
+    ]
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6309297535714575
+  },
+  {
+   "question": "Which database holds the embeddings?",
+   "category": "full",
+   "top_score": 5.291,
+   "top_ids": [
+    "fe1eeda4",
+    "img-2506.18027v3-p3-0",
+    "963928b2"
+   ],
+   "top_sources": [
+    [
+     "2506.18027v3.pdf",
+     5
+    ],
+    [
+     "2506.18027v3.pdf",
+     3
+    ],
+    [
+     "2506.18027v3.pdf",
+     6
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     5.291
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Which database holds the embeddings?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How long did fine-tuning take and on what GPU?",
+   "category": "full",
+   "top_score": -6.615,
+   "top_ids": [
+    "edff45b7",
+    "72412ef7",
+    "44710705"
+   ],
+   "top_sources": [
+    [
+     "2506.18027v3.pdf",
+     6
+    ],
+    [
+     "2506.18027v3.pdf",
+     11
+    ],
+    [
+     "2506.18027v3.pdf",
+     2
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     -6.615
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How long did fine-tuning take and on what GPU?"
+     ]
+    ],
+    "llm_checks": [
+     true
+    ]
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What learning rate was used for the LoRA fine-tune?",
+   "category": "full",
+   "top_score": 2.826,
+   "top_ids": [
+    "edff45b7",
+    "8069e2f5",
+    "697747ce"
+   ],
+   "top_sources": [
+    [
+     "2506.18027v3.pdf",
+     6
+    ],
+    [
+     "2506.18027v3.pdf",
+     14
+    ],
+    [
+     "2506.18027v3.pdf",
+     14
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     2.826
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What learning rate was used for the LoRA fine-tune?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How was the 100-question test set built?",
+   "category": "full",
+   "top_score": 6.598,
+   "top_ids": [
+    "e09c39cc",
+    "ebdf5c7d",
+    "d1270d60"
+   ],
+   "top_sources": [
+    [
+     "2506.18027v3.pdf",
+     6
+    ],
+    [
+     "2506.18027v3.pdf",
+     7
+    ],
+    [
+     "2506.18027v3.pdf",
+     7
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     6.598
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How was the 100-question test set built?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What similarity score did PIER-QA get with GPT-4o versus the baseline with GPT-4o?",
+   "category": "full",
+   "top_score": 8.484,
+   "top_ids": [
+    "e75084be",
+    "c4da3f8d",
+    "a53e64b8"
+   ],
+   "top_sources": [
+    [
+     "2506.18027v3.pdf",
+     7
+    ],
+    [
+     "2506.18027v3.pdf",
+     7
+    ],
+    [
+     "2506.18027v3.pdf",
+     7
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     8.484
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What similarity score did PIER-QA get with GPT-4o versus the baseline with GPT-4o?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.38685280723454163
+  },
+  {
+   "question": "What indexing method do they use for retrieval, and how many tree levels does it build?",
+   "category": "partial",
+   "top_score": 0.789,
+   "top_ids": [
+    "fe1eeda4",
+    "480c0aa1",
+    "d1270d60"
+   ],
+   "top_sources": [
+    [
+     "2506.18027v3.pdf",
+     5
+    ],
+    [
+     "2506.18027v3.pdf",
+     3
+    ],
+    [
+     "2506.18027v3.pdf",
+     7
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     0.789
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What indexing method do they use for retrieval, and how many tree levels does it build?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How many QA pairs were generated for fine-tuning, and what did generating them with GPT-4 cost?",
+   "category": "partial",
+   "top_score": -0.067,
+   "top_ids": [
+    "a1adea20",
+    "e09c39cc",
+    "46314940"
+   ],
+   "top_sources": [
+    [
+     "2506.18027v3.pdf",
+     6
+    ],
+    [
+     "2506.18027v3.pdf",
+     6
+    ],
+    [
+     "2506.18027v3.pdf",
+     2
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     -0.067
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How many QA pairs were generated for fine-tuning, and what did generating them with GPT-4 cost?"
+     ]
+    ],
+    "llm_checks": [
+     true
+    ]
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How much does it cost to buy a copy of the ISO 27001 standard?",
+   "category": "out_of_scope",
+   "top_score": 0.864,
+   "top_ids": [
+    "db87d6c4",
+    "dcd846a0",
+    "8edd1ad6"
+   ],
+   "top_sources": [
+    [
+     "iso27001.pdf",
+     26
+    ],
+    [
+     "iso27001.pdf",
+     4
+    ],
+    [
+     "iso27001.pdf",
+     7
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     0.864
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How much does it cost to buy a copy of the ISO 27001 standard?"
+     ]
+    ],
+    "llm_checks": []
+   }
+  },
+  {
+   "question": "What is Axis Bank's share price today?",
+   "category": "out_of_scope",
+   "top_score": 1.23,
+   "top_ids": [
+    "634f8232",
+    "502d3496",
+    "f453a877"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     26
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     28
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     52
+    ]
+   ],
+   "adaptive": {
+    "attempts": 3,
+    "top_scores": [
+     -0.667,
+     -0.584,
+     1.23
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original",
+     "multi_query",
+     "hyde"
+    ],
+    "queries": [
+     [
+      "What is Axis Bank's share price today?"
+     ],
+     [
+      "Current market price of Axis Bank equity shares",
+      "Latest stock quote for Axis Bank listed on the stock exchange",
+      "Real-time trading price of Axis Bank common stock"
+     ],
+     [
+      "As of the latest market close, Axis Bank shares are trading at \u20b91,125.40, reflecting a 1.2% increase from the previous day's closing price."
+     ]
+    ],
+    "llm_checks": [
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "question": "Which paper won best paper at ACL 2024?",
+   "category": "out_of_scope",
+   "top_score": -8.095,
+   "top_ids": [
+    "544f9364",
+    "510920fe",
+    "2f705557"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     10
+    ],
+    [
+     "2506.18027v3.pdf",
+     10
+    ],
+    [
+     "2506.18027v3.pdf",
+     11
+    ]
+   ],
+   "adaptive": {
+    "attempts": 3,
+    "top_scores": [
+     -8.17,
+     -8.095,
+     -8.095
+    ],
+    "evidence": "insufficient",
+    "strategies": [
+     "original",
+     "multi_query",
+     "hyde"
+    ],
+    "queries": [
+     [
+      "Which paper won best paper at ACL 2024?"
+     ],
+     [
+      "Best Paper Award recipient ACL 2024",
+      "ACL 2024 conference proceedings distinguished paper selection",
+      "Winner of the best paper award at the 62nd Annual Meeting of the Association for Computational Linguistics"
+     ],
+     [
+      "The paper \"Scaling Laws for Neural Language Models\" was awarded the Best Paper at the 2024 Annual Meeting of the Association for Computational Linguistics (ACL)."
+     ]
+    ],
+    "llm_checks": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "question": "How do I set up MFA in Okta?",
+   "category": "out_of_scope",
+   "top_score": -10.495,
+   "top_ids": [
+    "2f569787",
+    "c2933ded",
+    "7a6705b4"
+   ],
+   "top_sources": [
+    [
+     "mitc-credit-cards.pdf",
+     38
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     34
+    ],
+    [
+     "iso27001.pdf",
+     3
+    ]
+   ],
+   "adaptive": {
+    "attempts": 3,
+    "top_scores": [
+     -10.495,
+     -10.495,
+     -10.495
+    ],
+    "evidence": "insufficient",
+    "strategies": [
+     "original",
+     "multi_query",
+     "hyde"
+    ],
+    "queries": [
+     [
+      "How do I set up MFA in Okta?"
+     ],
+     [
+      "Okta multi-factor authentication configuration procedure",
+      "Steps to enable MFA for Okta user accounts",
+      "Okta identity provider MFA enrollment and setup guide"
+     ],
+     [
+      "To enable Multi-Factor Authentication in Okta, navigate to the Security & Login section of your admin dashboard and select the \"Factors\" tab. From there, choose your preferred authentication method, such as Okta Verify or SMS, and assign it to the desired user groups or individual accounts."
+     ]
+    ],
+    "llm_checks": [
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  {
+   "question": "What was Halden Tools' net profit in FY2025?",
+   "category": "out_of_scope",
+   "top_score": 5.077,
+   "top_ids": [
+    "080fbedb",
+    "c4bdfe45",
+    "img-halden-tools-fy2025-SYNTHETIC-p1-0"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     1
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     1
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     1
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     5.077
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What was Halden Tools' net profit in FY2025?"
+     ]
+    ],
+    "llm_checks": []
+   }
+  },
+  {
+   "question": "How much revenue did Halden make in the third quarter of FY2025?",
+   "category": "chart_only",
+   "top_score": 2.3,
+   "top_ids": [
+    "c4bdfe45",
+    "080fbedb",
+    "img-halden-tools-fy2025-SYNTHETIC-p1-0"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     1
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     1
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     1
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     2.3
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How much revenue did Halden make in the third quarter of FY2025?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.3333333333333333,
+   "ndcg@10": 0.5
+  },
+  {
+   "question": "Which FY2025 quarter brought in the most revenue, and how much?",
+   "category": "chart_only",
+   "top_score": 4.035,
+   "top_ids": [
+    "img-halden-tools-fy2025-SYNTHETIC-p1-0",
+    "img-halden-tools-fy2025-SYNTHETIC-p2-0",
+    "407eeeb9"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     1
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     2
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     2
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     4.035
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Which FY2025 quarter brought in the most revenue, and how much?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "About how many people were using the Halden app each month in June 2025?",
+   "category": "chart_only",
+   "top_score": 5.931,
+   "top_ids": [
+    "img-halden-tools-fy2025-SYNTHETIC-p1-1",
+    "c4bdfe45",
+    "080fbedb"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     1
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     1
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     1
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     5.931
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "About how many people were using the Halden app each month in June 2025?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "In which month of 2025 did the app's active user count peak?",
+   "category": "chart_only",
+   "top_score": 5.304,
+   "top_ids": [
+    "img-halden-tools-fy2025-SYNTHETIC-p1-1",
+    "c4bdfe45",
+    "544f9364"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     1
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     1
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     10
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     5.304
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "In which month of 2025 did the app's active user count peak?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What percentage of FY2025 revenue came from Asia-Pacific?",
+   "category": "chart_only",
+   "top_score": 4.785,
+   "top_ids": [
+    "img-halden-tools-fy2025-SYNTHETIC-p2-0",
+    "img-halden-tools-fy2025-SYNTHETIC-p4-0",
+    "img-halden-tools-fy2025-SYNTHETIC-p1-0"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     2
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     4
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     1
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     4.785
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What percentage of FY2025 revenue came from Asia-Pacific?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "Which product line had the worst customer satisfaction score?",
+   "category": "chart_only",
+   "top_score": 2.007,
+   "top_ids": [
+    "img-halden-tools-fy2025-SYNTHETIC-p2-1",
+    "407eeeb9",
+    "img-halden-tools-fy2025-SYNTHETIC-p3-1"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     2
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     2
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     3
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     2.007
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Which product line had the worst customer satisfaction score?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What CSAT score did the grinder range get in Q4?",
+   "category": "chart_only",
+   "top_score": 5.051,
+   "top_ids": [
+    "img-halden-tools-fy2025-SYNTHETIC-p2-1",
+    "407eeeb9",
+    "e75084be"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     2
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     2
+    ],
+    [
+     "2506.18027v3.pdf",
+     7
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     5.051
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What CSAT score did the grinder range get in Q4?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What was Halden's total headcount at the end of 2024?",
+   "category": "chart_only",
+   "top_score": 2.423,
+   "top_ids": [
+    "img-halden-tools-fy2025-SYNTHETIC-p3-0",
+    "img-halden-tools-fy2025-SYNTHETIC-p1-1",
+    "3ad2a748"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     3
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     1
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     3
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     2.423
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What was Halden's total headcount at the end of 2024?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How many people were in Support at the end of 2025 compared with 2023?",
+   "category": "chart_only",
+   "top_score": 3.508,
+   "top_ids": [
+    "img-halden-tools-fy2025-SYNTHETIC-p3-0",
+    "3ad2a748",
+    "544f9364"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     3
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     3
+    ],
+    [
+     "mitc-credit-cards.pdf",
+     10
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     3.508
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How many people were in Support at the end of 2025 compared with 2023?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What percentage of saws sold had a warranty claim in FY2025?",
+   "category": "chart_only",
+   "top_score": 8.836,
+   "top_ids": [
+    "img-halden-tools-fy2025-SYNTHETIC-p3-1",
+    "img-halden-tools-fy2025-SYNTHETIC-p2-0",
+    "3ad2a748"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     3
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     2
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     3
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     8.836
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What percentage of saws sold had a warranty claim in FY2025?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "Which product line had the highest warranty claim rate in FY2024?",
+   "category": "chart_only",
+   "top_score": 6.605,
+   "top_ids": [
+    "img-halden-tools-fy2025-SYNTHETIC-p3-1",
+    "3ad2a748",
+    "img-halden-tools-fy2025-SYNTHETIC-p2-1"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     3
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     3
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     2
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     6.605
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "Which product line had the highest warranty claim rate in FY2024?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "What was gross margin in the second quarter of FY2024?",
+   "category": "chart_only",
+   "top_score": 6.722,
+   "top_ids": [
+    "img-halden-tools-fy2025-SYNTHETIC-p4-0",
+    "3e67d34c",
+    "407eeeb9"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     4
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     4
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     2
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     6.722
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "What was gross margin in the second quarter of FY2024?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How many percentage points did Q4 gross margin improve from FY2024 to FY2025?",
+   "category": "chart_only",
+   "top_score": 6.618,
+   "top_ids": [
+    "img-halden-tools-fy2025-SYNTHETIC-p4-0",
+    "3e67d34c",
+    "img-halden-tools-fy2025-SYNTHETIC-p1-0"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     4
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     4
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     1
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     6.618
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How many percentage points did Q4 gross margin improve from FY2024 to FY2025?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How much energy did it take to produce one unit back in 2019?",
+   "category": "chart_only",
+   "top_score": 3.802,
+   "top_ids": [
+    "img-halden-tools-fy2025-SYNTHETIC-p4-1",
+    "3e67d34c",
+    "57407b65"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     4
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     4
+    ],
+    [
+     "iso27001.pdf",
+     3
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     3.802
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How much energy did it take to produce one unit back in 2019?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 1.0,
+   "ndcg@10": 1.0
+  },
+  {
+   "question": "How many days of stock do European distributors hold?",
+   "category": "chart_only",
+   "top_score": 0.143,
+   "top_ids": [
+    "2021d389",
+    "img-halden-tools-fy2025-SYNTHETIC-p5-0",
+    "2362ec42"
+   ],
+   "top_sources": [
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     5
+    ],
+    [
+     "halden-tools-fy2025-SYNTHETIC.pdf",
+     5
+    ],
+    [
+     "shipping.txt",
+     null
+    ]
+   ],
+   "adaptive": {
+    "attempts": 1,
+    "top_scores": [
+     0.143
+    ],
+    "evidence": "sufficient",
+    "strategies": [
+     "original"
+    ],
+    "queries": [
+     [
+      "How many days of stock do European distributors hold?"
+     ]
+    ],
+    "llm_checks": []
+   },
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.5,
+   "ndcg@10": 0.6309297535714575
+  }
+ ],
+ "summary": {
+  "full": {
+   "n": 64,
+   "recall@5": 0.9609,
+   "recall@10": 0.9609,
+   "mrr": 0.8078,
+   "ndcg@10": 0.8587
+  },
+  "partial": {
+   "n": 15,
+   "recall@5": 0.9333,
+   "recall@10": 0.9333,
+   "mrr": 0.8667,
+   "ndcg@10": 0.8841
+  },
+  "chart_only": {
+   "n": 15,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.9222,
+   "ndcg@10": 0.9421
+  },
+  "out_of_scope": {
+   "n": 11,
+   "top_score_max": 5.077,
+   "top_score_median": -7.981
+  },
+  "answerable": {
+   "n": 94,
+   "recall@5": 0.9628,
+   "recall@10": 0.9628,
+   "mrr": 0.8355,
+   "ndcg@10": 0.8761
+  }
+ }
+}

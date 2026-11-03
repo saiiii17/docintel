@@ -1,0 +1,47 @@
+{
+ "config": {
+  "chunk_size": 500,
+  "chunk_overlap": 50,
+  "chunking_strategy": "recursive",
+  "retriever": "hybrid+images",
+  "reranker": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "clip": "openai/clip-vit-base-patch16"
+ },
+ "generated_from": "eval/retrieval_results_noadaptive.json (local run, macOS arm64, 2026-11-03)",
+ "golden_set_size": 105,
+ "summary": {
+  "full": {
+   "n": 64,
+   "recall@5": 0.9609,
+   "recall@10": 0.9609,
+   "mrr": 0.8078,
+   "ndcg@10": 0.8587
+  },
+  "partial": {
+   "n": 15,
+   "recall@5": 0.9333,
+   "recall@10": 0.9333,
+   "mrr": 0.8667,
+   "ndcg@10": 0.8841
+  },
+  "chart_only": {
+   "n": 15,
+   "recall@5": 1.0,
+   "recall@10": 1.0,
+   "mrr": 0.9222,
+   "ndcg@10": 0.9421
+  },
+  "out_of_scope": {
+   "n": 11,
+   "top_score_max": 5.077,
+   "top_score_median": -8.649
+  },
+  "answerable": {
+   "n": 94,
+   "recall@5": 0.9628,
+   "recall@10": 0.9628,
+   "mrr": 0.8355,
+   "ndcg@10": 0.8761
+  }
+ }
+}
