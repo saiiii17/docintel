@@ -7,17 +7,13 @@
 # — it translates Lambda's invoke protocol into a plain HTTP request against
 # the app, and (per AWS_LWA_INVOKE_MODE below) forwards a streaming HTTP
 # response as a real streamed Lambda response instead of buffering it whole.
-FROM public.ecr.aws/docker/library/python:3.12-slim
+# Three stages (Part A): `base` holds the shared Python deps; `indexer` adds
+# build-time-only tools (OCR, the CLIP image tower), builds the whole index,
+# and is then thrown away; `runtime` copies only the finished index files
+# and the CLIP TEXT tower. OCR, onnxruntime, and ~350MB of CLIP vision
+# weights never reach the image Lambda has to pull on a cold start.
+FROM public.ecr.aws/docker/library/python:3.12-slim AS base
 
-# The adapter binary, copied straight into the image rather than attached as
-# a classic Lambda Layer: container-image Lambda functions don't support
-# Layers at all. Lambda auto-discovers anything at /opt/extensions/ as an
-# extension regardless of whether /opt came from a Layer mount (zip
-# packages) or was baked into the image at build time (container images) —
-# same discovery mechanism, different delivery method. Check
-# https://github.com/awslabs/aws-lambda-web-adapter/releases for the current
-# tag before deploying; pin a specific version, don't float on :latest.
-COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:0.9.1 /lambda-adapter /opt/extensions/lambda-adapter
 
 WORKDIR /app
 
@@ -31,14 +27,6 @@ COPY requirements.txt .
 # finds torch already satisfied and never reaches for the CUDA build at all.
 RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu
 RUN pip install --no-cache-dir -r requirements.txt
-
-COPY docintel/ ./docintel/
-# sample_docs/ — the real PDFs api.py's _seed_sample_docs() indexes at
-# startup. Missing this COPY was a real deployment bug, found by testing:
-# the container ran fine, /health returned 200, but every query answered
-# "I don't have that information" because the index was genuinely empty —
-# SAMPLE_DOCS_DIR.is_dir() was False at runtime with no local copy present.
-COPY sample_docs/ ./sample_docs/
 
 # Pin the HuggingFace cache to a FIXED path, independent of $HOME — this is
 # load-bearing, not a nice-to-have, found via a real deployment failure:
@@ -67,6 +55,69 @@ ENV HF_HOME=/opt/hf_cache
 ENV OMP_NUM_THREADS=1
 ENV TOKENIZERS_PARALLELISM=false
 
+
+# --- indexer: build the index at build time, not on every cold start --------
+# Measured before this existed: 91.4s from cold start to first /health
+# response, a large part of it _seed_sample_docs() re-chunking and
+# re-embedding every PDF. Adding CLIP image embedding at cold start on top
+# would have made it worse; precomputing it here makes it free at runtime.
+FROM base AS indexer
+# Build-stage-only overrides, found via a failed build: (1) the CLIP weight
+# download over HF's Xet backend stalled ~100 min and then died with a 401
+# when its CAS token expired — plain HTTPS LFS doesn't have that failure
+# mode; (2) OMP_NUM_THREADS=1 is a RUNTIME lesson (Lambda's Firecracker CPU
+# probing), but inherited here it made embedding the corpus take ~10 min.
+# Neither ENV leaks into the runtime stage, which starts again FROM base.
+ENV HF_HUB_DISABLE_XET=1
+ENV OMP_NUM_THREADS=4
+RUN pip install --no-cache-dir rapidocr==3.10.0 onnxruntime==1.31.1
+COPY docintel/ ./docintel/
+COPY sample_docs/ ./sample_docs/
+RUN python -m docintel.index_build --docs sample_docs --out /opt/index
+# Save ONLY the CLIP text tower + tokenizer as a standalone model dir. The HF
+# cache entry it came from holds both towers (~600MB); this dir is ~250MB.
+RUN python -c "from transformers import CLIPTextModelWithProjection, CLIPTokenizer; \
+m='openai/clip-vit-base-patch16'; \
+CLIPTextModelWithProjection.from_pretrained(m).save_pretrained('/opt/models/clip-text'); \
+CLIPTokenizer.from_pretrained(m).save_pretrained('/opt/models/clip-text')"
+
+# --- runtime: what Lambda actually runs --------------------------------------
+FROM base AS runtime
+ENV HF_HUB_DISABLE_XET=1
+# The adapter binary, copied straight into the image rather than attached as
+# a classic Lambda Layer: container-image Lambda functions don't support
+# Layers at all. Lambda auto-discovers anything at /opt/extensions/ as an
+# extension regardless of whether /opt came from a Layer mount (zip
+# packages) or was baked into the image at build time (container images) —
+# same discovery mechanism, different delivery method. Check
+# https://github.com/awslabs/aws-lambda-web-adapter/releases for the current
+# tag before deploying; pin a specific version, don't float on :latest.
+COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:0.9.1 /lambda-adapter /opt/extensions/lambda-adapter
+
+COPY docintel/ ./docintel/
+# sample_docs/ — the real PDFs api.py's _seed_sample_docs() indexes at
+# startup. Missing this COPY was a real deployment bug, found by testing:
+# the container ran fine, /health returned 200, but every query answered
+# "I don't have that information" because the index was genuinely empty —
+# SAMPLE_DOCS_DIR.is_dir() was False at runtime with no local copy present.
+# With the prebuilt index below it's only the fallback path, but kept so a
+# missing index degrades to the old behavior instead of an empty one.
+COPY sample_docs/ ./sample_docs/
+COPY --from=indexer /opt/index /opt/index
+COPY --from=indexer /opt/models/clip-text /opt/models/clip-text
+# Found in production, not in local testing: save_pretrained() wrote
+# model.safetensors as mode 0600. Local `docker run` is root, so it read
+# fine; Lambda runs the container as an unprivileged user, so CLIP failed to
+# load on the first image search (safetensors reports EACCES as "No such
+# file or directory") and every /query 500'd. Make everything shipped under
+# /opt readable by any user.
+RUN chmod -R a+rX /opt/models /opt/index
+# api.py loads the prebuilt index from here (copying Chroma's few MB to
+# /tmp, the only writable path); the query-side CLIP encoder loads from the
+# text-only model dir, never from the Hub.
+ENV DOCINTEL_INDEX_DIR=/opt/index
+ENV DOCINTEL_CLIP_TEXT_MODEL=/opt/models/clip-text
+
 # Pre-download the embedding model and cross-encoder INTO the image at build
 # time, not at first request. Two independent reasons this matters, not one:
 #   1. Cold-start latency: a Lambda cold start already pays container-init
@@ -80,7 +131,8 @@ ENV TOKENIZERS_PARALLELISM=false
 #      the function never serves a request. Baking the weights into the
 #      image's filesystem means the running container needs no network
 #      access to the model hubs, ever.
-RUN python -c "from docintel.embed import Embedder; from docintel.rerank import Reranker; Embedder(); Reranker()"
+RUN python -c "from docintel.embed import Embedder; from docintel.rerank import Reranker; \
+from docintel.image_store import ClipTextEncoder; Embedder(); Reranker(); ClipTextEncoder()"
 
 # HF_HUB_OFFLINE, set AFTER the download step above (which needs network),
 # forces sentence-transformers/huggingface_hub to skip even the version-check
@@ -108,4 +160,7 @@ ENV PORT=8000
 
 EXPOSE 8000
 
-CMD ["uvicorn", "docintel.api:app", "--host", "0.0.0.0", "--port", "8000"]
+# --proxy-headers: the Function URL terminates HTTPS and the adapter speaks
+# plain HTTP to uvicorn, so without honoring X-Forwarded-Proto the
+# image_url values /query returns would say http:// for an https-only URL.
+CMD ["uvicorn", "docintel.api:app", "--host", "0.0.0.0", "--port", "8000", "--proxy-headers", "--forwarded-allow-ips", "*"]

@@ -1,0 +1,10 @@
+.venv/
+.venv-eval/
+chroma_db/
+index/
+eval/
+.git/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/

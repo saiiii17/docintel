@@ -2,11 +2,11 @@
 # Build, push, and deploy DocIntel to AWS Lambda as a container image with
 # real HTTP response streaming via a Function URL.
 #
-# NOT verified end-to-end against a real AWS account — this environment has
-# no AWS credentials configured, so these commands are written carefully
-# against documented AWS CLI/Lambda behavior but haven't actually been run.
-# Flagging that explicitly rather than presenting an unexecuted script as
-# something already proven to work.
+# Updated 2026-11-03 to match the function as it actually runs (checked with
+# `aws lambda get-function-configuration`): ap-south-1, arm64, 3008MB, 90s,
+# Function URL in RESPONSE_STREAM with both resource-policy statements. The
+# previous version of this file (us-east-1, amd64, 60s) had drifted from
+# what was deployed.
 #
 # Why a Function URL and not API Gateway: API Gateway (REST or HTTP API)
 # buffers the entire Lambda response before returning anything to the client
@@ -16,7 +16,7 @@
 # as one lump after the whole answer has finished generating.
 set -euo pipefail
 
-AWS_REGION="${AWS_REGION:-us-east-1}"
+AWS_REGION="${AWS_REGION:-ap-south-1}"
 AWS_ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
 ECR_REPO="docintel"
 IMAGE_TAG="latest"
@@ -25,12 +25,16 @@ ROLE_NAME="docintel-lambda-role"
 IMAGE_URI="${AWS_ACCOUNT_ID}.dkr.ecr.${AWS_REGION}.amazonaws.com/${ECR_REPO}:${IMAGE_TAG}"
 
 # --- 1. Build the image locally --------------------------------------------
-# --platform linux/amd64 matters if you're building on Apple Silicon: Lambda
-# runs x86_64 (or arm64, but ONLY if you explicitly configure the function
-# for arm64 too) — a locally-built arm64 image on an M-series Mac will fail
-# to run on a default x86_64 Lambda function with an opaque exec-format error,
-# not a helpful one.
-docker build --platform linux/amd64 -t "${ECR_REPO}:${IMAGE_TAG}" .
+# --platform must match the FUNCTION's architecture, not the build machine's.
+# The live function is arm64, so the image is arm64: an amd64 image on an
+# arm64 function fails with an opaque exec-format error (the old version of
+# this comment said amd64 — that's only right for an x86_64 function). arm64
+# is also native on Apple Silicon, so index_build.py's CLIP/OCR work inside
+# `docker build` runs at full speed instead of under QEMU emulation.
+# --provenance=false --sbom=false: buildx otherwise pushes an OCI image index
+# with attestation manifests, which Lambda rejects ("image manifest media
+# type not supported").
+docker build --platform linux/arm64 --provenance=false --sbom=false -t "${ECR_REPO}:${IMAGE_TAG}" .
 
 # --- 2. Ensure the ECR repository exists, then authenticate docker to it ---
 aws ecr describe-repositories --repository-names "${ECR_REPO}" --region "${AWS_REGION}" \
@@ -88,8 +92,9 @@ else
     --package-type Image \
     --code ImageUri="${IMAGE_URI}" \
     --role "${ROLE_ARN}" \
+    --architectures arm64 \
     --memory-size 3008 \
-    --timeout 60 \
+    --timeout 90 \
     --region "${AWS_REGION}"
 fi
 
@@ -120,6 +125,18 @@ aws lambda add-permission \
   --region "${AWS_REGION}" \
   2>/dev/null || true   # already granted on a re-run
 
+# Second statement, also required: lambda:InvokeFunction scoped to calls
+# that arrive VIA the Function URL. The live function has both; with only
+# the first, a public Function URL still 403s.
+aws lambda add-permission \
+  --function-name "${FUNCTION_NAME}" \
+  --statement-id UrlPolicyInvokeFunction \
+  --action lambda:InvokeFunction \
+  --principal "*" \
+  --invoked-via-function-url \
+  --region "${AWS_REGION}" \
+  2>/dev/null || true
+
 FUNCTION_URL="$(aws lambda get-function-url-config \
   --function-name "${FUNCTION_NAME}" \
   --region "${AWS_REGION}" \
@@ -137,4 +154,4 @@ echo "Function URL: ${FUNCTION_URL}"
 # a real stream pauses between EVERY token as it's generated.
 curl -N -X POST "${FUNCTION_URL}query/stream" \
   -H "Content-Type: application/json" \
-  -d '{"question": "What is the refund policy?"}'
+  -d '{"question": "How often should information security risk assessments be performed?"}'
