@@ -11,18 +11,22 @@ including a Lambda container reused across warm invocations (Part F).
 """
 import json
 import logging
+import shutil
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fastapi import FastAPI
-from fastapi.responses import StreamingResponse
+from fastapi import FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 
 from .ingest import load_file
 from .chunk import chunk_document
-from .chroma_store import ChromaStore
+from .chroma_store import ChromaStore, DEFAULT_PERSIST_DIR
 from .bm25_store import BM25Store
+from .config import settings
 from .hybrid import HybridRetriever
+from .image_store import ImageStore
+from .multimodal import MultimodalRetriever
 from .rerank import Reranker
 from .generate import rag, rag_stream, LLMClient
 
@@ -30,10 +34,46 @@ load_dotenv()
 logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
 logger = logging.getLogger(__name__)
 
+INDEX_DIR = Path(settings.index_dir)
+
+
+def _open_prebuilt_chroma() -> ChromaStore | None:
+    """Open the index index_build.py baked into the image, if there is one.
+
+    Chroma needs a WRITABLE directory even to read (sqlite), and only /tmp
+    is writable on Lambda, so the baked copy is copied there — a few MB,
+    milliseconds — instead of being re-embedded from the PDFs (measured
+    91.4s cold start before this). The copy goes into its own subdirectory
+    keyed by the manifest's build time, so a stale ./chroma_db left over
+    from the old seed-at-startup path can never be mixed with a newer
+    prebuilt BM25 index (RRF fuses on chunk_id; mismatched ids would
+    silently degrade hybrid to one backend).
+    """
+    manifest = INDEX_DIR / "manifest.json"
+    if not manifest.exists():
+        return None
+    built_at = json.loads(manifest.read_text())["built_at"]
+    target = Path(DEFAULT_PERSIST_DIR) / "prebuilt"
+    marker = target / ".built_at"
+    if not marker.exists() or marker.read_text() != built_at:
+        shutil.rmtree(target, ignore_errors=True)
+        shutil.copytree(INDEX_DIR / "chroma", target)
+        marker.write_text(built_at)
+    return ChromaStore(persist_directory=str(target))
+
+
 # --- Pipeline, built once at import time, not per-request -------------------
-_dense = ChromaStore()   # persistent — opens whatever's already in ./chroma_db
-_sparse = BM25Store()    # in-memory only; see _seed_sample_docs() for why that matters
-_retriever = HybridRetriever(dense_store=_dense, sparse_store=_sparse)
+_prebuilt = _open_prebuilt_chroma()
+if _prebuilt is not None:
+    _dense = _prebuilt
+    _sparse = BM25Store.load(str(INDEX_DIR / "bm25_chunks.json"))
+    _images = ImageStore.load(INDEX_DIR)
+else:
+    _dense = ChromaStore()   # persistent — opens whatever's already in ./chroma_db
+    _sparse = BM25Store()    # in-memory only; see _seed_sample_docs() for why that matters
+    _images = ImageStore()   # no prebuilt index -> text-only, exactly the pre-Part-A behavior
+_text_retriever = HybridRetriever(dense_store=_dense, sparse_store=_sparse)
+_retriever = MultimodalRetriever(_text_retriever, _images)
 _reranker = Reranker()
 _llm_client = LLMClient()
 
@@ -83,7 +123,7 @@ def _seed_sample_docs() -> None:
     empty after a restart with pre-existing dense content — that's the
     documented gap above, not a new one.
     """
-    if len(_dense) > 0:
+    if _prebuilt is not None or len(_dense) > 0:
         return
     if not SAMPLE_DOCS_DIR.is_dir():
         logger.warning("No sample_docs/ directory at %s — starting with an empty index.", SAMPLE_DOCS_DIR)
@@ -100,7 +140,7 @@ def _seed_sample_docs() -> None:
             continue
         for doc in docs:
             chunks = chunk_document(doc)
-            _retriever.add(chunks)
+            _text_retriever.add(chunks)
             total_chunks += len(chunks)
         files_indexed += 1
 
@@ -117,29 +157,41 @@ _seed_sample_docs()
 # response_model gives a documented, typed contract instead of "whatever dict
 # generate_answer() happened to return."
 
+# Contract rule for everything below: existing fields keep their names,
+# types, and meaning (AgentDesk's search_documents reads `answer` and
+# `cited` in production); new fields are only ever ADDED, with defaults, so
+# an old client that ignores them sees exactly the response it always did.
+
 class QueryRequest(BaseModel):
     question: str
     top_k: int = 5
     candidates: int = 20
     where: dict | None = None   # metadata filter — see hybrid.py / generate.py (Part A)
+    adaptive: bool | None = None   # added: None -> settings.adaptive_retrieval (Part C)
 
 
 class Source(BaseModel):
     index: int
     source: str
     page: int | None = None
+    # added (multimodal):
+    modality: str = "text"            # "text" | "image"
+    image_url: str | None = None      # cropped figure, so a chart-derived claim is visually checkable
+    verified: bool = True             # False -> low OCR confidence, in the review queue (Part B)
 
 
 class QueryResponse(BaseModel):
     answer: str
     sources: list[Source]
     cited: list[int]
+    retrieval: dict | None = None     # added: attempts / queries / scores / evidence (Part C)
 
 
 class HealthResponse(BaseModel):
     status: str
     indexed_chunks_dense: int
     indexed_chunks_sparse: int
+    indexed_images: int = 0           # added
 
 
 # --- App ----------------------------------------------------------------
@@ -162,14 +214,35 @@ def health() -> HealthResponse:
         status="ok",
         indexed_chunks_dense=len(_dense),
         indexed_chunks_sparse=len(_sparse),
+        indexed_images=len(_images),
     )
 
 
 @app.post("/query", response_model=QueryResponse)
-def query(req: QueryRequest) -> QueryResponse:
+def query(req: QueryRequest, request: Request) -> QueryResponse:
     result = rag(req.question, _retriever, _llm_client, _reranker,
-                 top_k=req.top_k, candidates=req.candidates, where=req.where)
+                 top_k=req.top_k, candidates=req.candidates, where=req.where,
+                 adaptive=req.adaptive)
+    for src in result["sources"]:
+        image_id = src.pop("image_id", None)
+        if image_id:
+            src["image_url"] = str(request.url_for("get_image", image_id=image_id))
     return QueryResponse(**result)
+
+
+_IMAGE_IDS = {c.chunk_id for c in _images.chunks}
+
+
+@app.get("/images/{image_id}", name="get_image")
+def get_image(image_id: str) -> FileResponse:
+    """Serve a cropped figure by chunk_id.
+
+    Looked up against the index's own id set rather than joined onto a path
+    directly, so a crafted id like "../../etc/passwd" is a 404, not a read.
+    """
+    if image_id not in _IMAGE_IDS:
+        raise HTTPException(status_code=404, detail="unknown image")
+    return FileResponse(INDEX_DIR / "crops" / f"{image_id}.png", media_type="image/png")
 
 
 def _sse_event(token: str) -> str:
@@ -217,7 +290,8 @@ def query_stream(req: QueryRequest) -> StreamingResponse:
     def event_stream():
         try:
             for token in rag_stream(req.question, _retriever, _llm_client, _reranker,
-                                     top_k=req.top_k, candidates=req.candidates, where=req.where):
+                                     top_k=req.top_k, candidates=req.candidates, where=req.where,
+                                     adaptive=req.adaptive):
                 yield _sse_event(token)
             yield "data: [DONE]\n\n"
         except Exception as e:
