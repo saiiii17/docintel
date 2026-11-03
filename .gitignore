@@ -12,3 +12,4 @@ eval_cache.json
 docintel-deploy-policy.json
 ecr-repo-policy.json
 .claude/settings.local.json
+index/

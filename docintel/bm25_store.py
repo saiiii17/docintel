@@ -8,7 +8,10 @@ on literal term overlap, weighted by how rare/informative each term is
 (IDF), so a rare exact-match token dominates the score. Same add / search
 shape as VectorStore, so it's swappable with it.
 """
+import json
 import re
+from pathlib import Path
+
 from rank_bm25 import BM25Okapi
 from .models import Chunk, SearchResult
 from .config import settings
@@ -86,6 +89,24 @@ class BM25Store:
             if len(results) >= top_k:
                 break
         return results
+
+    def save(self, path: str) -> None:
+        """Persist the CHUNKS, not the fitted BM25 object.
+
+        Refitting BM25Okapi over ~500 chunks takes milliseconds, so storing
+        plain JSON (readable, no pickle-loading of executable state) and
+        refitting on load costs nothing measurable. This is what lets the
+        prebuilt index (index_build.py) close the gap api.py's
+        _seed_sample_docs docstring describes — sparse retrieval no longer
+        starts empty after a process restart.
+        """
+        Path(path).write_text(json.dumps([c.model_dump() for c in self.chunks]))
+
+    @classmethod
+    def load(cls, path: str) -> "BM25Store":
+        store = cls()
+        store.add([Chunk(**c) for c in json.loads(Path(path).read_text())])
+        return store
 
     def __len__(self) -> int:
         return len(self.chunks)
