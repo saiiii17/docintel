@@ -19,6 +19,11 @@ class FakeLLM:
 
 @pytest.fixture(scope="module")
 def client():
+    import os
+    # api.py builds LLMClient at import and the OpenAI SDK refuses to construct
+    # without a key (CI has none, by design). The real client is replaced by
+    # FakeLLM below before any request, so this value is never sent anywhere.
+    os.environ.setdefault("GROQ_API_KEY", "test-placeholder-never-used")
     from docintel import api
     api._llm_client = FakeLLM()
     return TestClient(api.app)
